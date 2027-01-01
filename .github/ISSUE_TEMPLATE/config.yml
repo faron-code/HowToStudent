@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先读贡献规范 / Read CONTRIBUTING first
+    url: https://github.com/faron-code/HowToStudent/blob/main/CONTRIBUTING.md
+    about: 内容标准、地区页模板与提交方式都在这里
+  - name: 维护手册 / MAINTAINING
+    url: https://github.com/faron-code/HowToStudent/blob/main/MAINTAINING.md
+    about: 地区维护者职责、季度复核清单、PR 合并口径

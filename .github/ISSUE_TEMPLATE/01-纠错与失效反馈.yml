@@ -1,0 +1,48 @@
+name: 纠错与失效反馈
+about: 报告过期信息、失效链接或不准确的描述
+title: "[纠错] "
+labels: ["fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你帮忙纠错。请尽量提供**官方来源**，方便维护者核实。
+        只改链接也欢迎——但请确认新地址落在官方域名（`.gov` / `.edu` / `.ac.uk` / `.gc.ca` / `.gov.au` / `.go.jp` 等）。
+  - type: input
+    id: page
+    attributes:
+      label: 涉及的页面
+      description: 文件路径或页面标题
+      placeholder: 例如 docs/regions/美国.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题是什么
+      description: 链接 404？金额过期？政策变了？描述不准确？
+      placeholder: 例如：第 4 节的 Cal Grant 入口链接已 404
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 建议怎么改
+      description: 有正确的官方链接或原文请贴在这里
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源
+      description: 你依据的官方页面地址（证据等级 A/B）
+      placeholder: https://
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我提供的来源是官方页面，不是中介/培训机构/营销号
+          required: true

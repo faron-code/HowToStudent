@@ -1,0 +1,56 @@
+name: 新增地区或内容
+about: 认领一个地区，或补充某个国家/省份/学校的信息
+title: "[新增] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        新增地区请先看两个文件：
+        - [`docs/regions/_模板.md`](../blob/main/docs/regions/_模板.md) —— 页面结构
+        - [`MAINTAINING.md`](../blob/main/MAINTAINING.md) —— 维护者职责与季度复核
+
+        三条硬规矩：**只收官方入口**、**不写死金额**、**必须写核实日期**。
+  - type: dropdown
+    id: type
+    attributes:
+      label: 你要做什么
+      options:
+        - 认领一个已有地区（成为维护者）
+        - 新增一个地区页
+        - 补充某个国家的具体项目
+        - 补充中国大陆某省份/学校
+        - 翻译某个页面
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: 地区 / 学校 / 省份
+      placeholder: 例如：德国、马来西亚、中山大学
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 你打算补充的内容
+      description: 项目名称、谁能申请、官方入口、关键时间节点
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 官方来源清单
+      description: 每条附一个官方链接；没有官方来源的内容不会被收录
+      placeholder: |
+        - https://...
+        - https://...
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我理解内容需符合「只收官方入口、不写死金额、写核实日期」三条规矩
+          required: true
