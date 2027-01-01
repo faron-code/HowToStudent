@@ -1,0 +1,41 @@
+name: Freshness check
+
+# 检查每页「核实日期」，超过 365 天的内容会被标为「待复核」。
+# 这里只做提示，不阻塞合并（内容超期不等于错误，需要人工复核政策）。
+# 详见 MAINTAINING.md 与 scripts/check_freshness.py
+
+on:
+  schedule:
+    - cron: "0 3 1 * *" # 每月 1 日 03:00 UTC
+  push:
+    branches: [main]
+    paths:
+      - "**.md"
+      - "scripts/check_freshness.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run freshness check
+        run: |
+          {
+            echo "## 内容时效报告"
+            echo ""
+            echo '```'
+            python3 scripts/check_freshness.py
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run in strict mode (report only)
+        run: python3 scripts/check_freshness.py --strict || true

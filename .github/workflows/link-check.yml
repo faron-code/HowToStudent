@@ -1,0 +1,64 @@
+name: Link check
+
+# 每周自动检查文档里的官方链接是否还活着。
+# 说明：很多政府站点会拦截爬虫（403/429/超时），因此这里只把 404/410 视为硬错误，
+# 并且 fail-on-error 设为 false —— 报告会作为 artifact 上传，由维护者人工判断。
+# 详见 MAINTAINING.md
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # 每周一 02:00 UTC
+  push:
+    branches: [main]
+    paths:
+      - "**.md"
+      - ".github/workflows/link-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links in Markdown
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-concurrency 6
+            --max-retries 2
+            --timeout 30
+            --accept 200,206,429
+            --exclude-path node_modules
+            --exclude "localhost"
+            --exclude "star-history.com"
+            --exclude "img.shields.io"
+            --exclude "aka.doubaocdn.com"
+            "./**/*.md"
+          fail: false
+          output: lychee-report.md
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lychee-report
+          path: lychee-report.md
+          retention-days: 30
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## 链接检查结果"
+            echo ""
+            echo "完整报告见本次运行的 artifact `lychee-report`。"
+            echo "403/429/超时多为政府站点拦截爬虫，可忽略；**404/410 需要替换或删除链接**。"
+            echo ""
+            head -c 6000 lychee-report.md || true
+          } >> "$GITHUB_STEP_SUMMARY"
